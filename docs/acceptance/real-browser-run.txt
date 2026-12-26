@@ -1,0 +1,43 @@
+# Real-browser smoke run through CONNECTOR.invoke (not a pytest fixture)
+# date(UTC): 2026-12-26T07:54:26Z
+# python: /tmp/acps-browser-verify-venv2/bin/python (Python 3.12.15, playwright 1.66.1)
+# browser: /Applications/Google Chrome.app (headless=1, PILOTDECK_CHROME_BIN set by the script)
+# command: python scripts/verify_real_browser.py
+{
+  "url": "http://127.0.0.1:49693/index.html",
+  "steps": {
+    "navigate": {
+      "ok": true,
+      "title": "ACPS Browser Fixture",
+      "url": "http://127.0.0.1:49693/index.html"
+    },
+    "snapshot_initial": {
+      "ok": true,
+      "format": "aria-yaml",
+      "has_button": true,
+      "chars": 109
+    },
+    "type": {
+      "ok": true
+    },
+    "click": {
+      "ok": true
+    },
+    "snapshot_after": {
+      "ok": true,
+      "shows_result": true
+    },
+    "screenshot": {
+      "ok": true,
+      "mime_type": "image/png",
+      "bytes": 16206,
+      "png_signature": true
+    },
+    "close": {
+      "ok": true,
+      "closed": true,
+      "session_was_open": true
+    }
+  },
+  "ok": true
+}

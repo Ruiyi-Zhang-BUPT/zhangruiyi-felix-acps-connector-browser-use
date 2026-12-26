@@ -1,0 +1,163 @@
+{
+  "schema": "acps-r-connector/v0.2",
+  "api_version": "acps-r-connector-api/v0.2",
+  "connector_id": "pilotdeck.browser-use",
+  "version": "0.1.0",
+  "entrypoint": "acps_connector_browser_use:CONNECTOR",
+  "provider_aic": "1.2.156.3088.1.1.34C2.478BDF.3GF546.0JU4",
+  "capabilities": [
+    {
+      "id": "pilotdeck.browser-use.navigate",
+      "title": "浏览器导航",
+      "description": "用 Playwright 驱动本地浏览器打开 URL（http/https/file/about），返回最终 URL 与页面标题。浏览器会话在同一个 connector 对象内跨调用保持。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192,
+            "description": "要导航到的 URL；仅允许 http、https、file、about 协议"
+          },
+          "timeout_ms": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 120000,
+            "default": 30000,
+            "description": "导航超时（毫秒）"
+          }
+        },
+        "required": ["url"],
+        "additionalProperties": false
+      },
+      "allowed_purposes": ["tool-invocation", "web-automation"],
+      "max_data_class": "internal",
+      "allow_raw_sensitive": false,
+      "retention_days": 30
+    },
+    {
+      "id": "pilotdeck.browser-use.snapshot",
+      "title": "页面无障碍快照",
+      "description": "读取当前页面的 ARIA 快照（aria_snapshot；旧版 Playwright 回退到无障碍树 JSON），返回文本、格式与是否截断。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "max_chars": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 500000,
+            "default": 40000,
+            "description": "快照文本的最大字符数"
+          }
+        },
+        "additionalProperties": false
+      },
+      "allowed_purposes": ["tool-invocation", "web-automation"],
+      "max_data_class": "sensitive_personal",
+      "allow_raw_sensitive": false,
+      "retention_days": 30
+    },
+    {
+      "id": "pilotdeck.browser-use.click",
+      "title": "点击页面元素",
+      "description": "在当前页面按 CSS 选择器点击第一个匹配元素（Playwright locator.first.click），返回点击后的 URL 与标题。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "selector": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "description": "Playwright/CSS 选择器"
+          },
+          "timeout_ms": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 120000,
+            "default": 10000,
+            "description": "等待元素与点击的超时（毫秒）"
+          }
+        },
+        "required": ["selector"],
+        "additionalProperties": false
+      },
+      "allowed_purposes": ["tool-invocation", "web-automation"],
+      "max_data_class": "internal",
+      "allow_raw_sensitive": false,
+      "retention_days": 30
+    },
+    {
+      "id": "pilotdeck.browser-use.type",
+      "title": "向页面输入文本",
+      "description": "在当前页面按 CSS 选择器定位第一个匹配元素，用 Playwright fill 写入文本（会替换原有值）；submit=true 时再按 Enter。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "selector": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "description": "Playwright/CSS 选择器"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 10000,
+            "description": "要写入的文本"
+          },
+          "submit": {
+            "type": "boolean",
+            "default": false,
+            "description": "写入后是否按 Enter"
+          },
+          "timeout_ms": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 120000,
+            "default": 10000,
+            "description": "等待元素与输入的超时（毫秒）"
+          }
+        },
+        "required": ["selector", "text"],
+        "additionalProperties": false
+      },
+      "allowed_purposes": ["tool-invocation", "web-automation"],
+      "max_data_class": "sensitive_personal",
+      "allow_raw_sensitive": false,
+      "retention_days": 30
+    },
+    {
+      "id": "pilotdeck.browser-use.screenshot",
+      "title": "页面截图",
+      "description": "对当前页面截取 PNG（可整页），返回 base64 图像、字节数与当前 URL/标题。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "full_page": {
+            "type": "boolean",
+            "default": false,
+            "description": "是否截取整页（默认只截视口）"
+          }
+        },
+        "additionalProperties": false
+      },
+      "allowed_purposes": ["tool-invocation", "web-automation"],
+      "max_data_class": "sensitive_personal",
+      "allow_raw_sensitive": false,
+      "retention_days": 7
+    },
+    {
+      "id": "pilotdeck.browser-use.close",
+      "title": "关闭浏览器会话",
+      "description": "关闭当前 Playwright 浏览器会话并释放资源；没有会话时也返回 ok。下一次导航/操作会重新启动浏览器。",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "allowed_purposes": ["tool-invocation", "web-automation"],
+      "max_data_class": "internal",
+      "allow_raw_sensitive": false,
+      "retention_days": 30
+    }
+  ]
+}

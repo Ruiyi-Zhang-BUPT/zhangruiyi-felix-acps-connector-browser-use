@@ -1,0 +1,11 @@
+# TDD red run (tests + manifest present, module not yet implemented)
+# date(UTC): 2026-12-26T07:49:10Z
+# command: PYTHONPATH=src:<acps-refactored>/src python -m pytest -o addopts= -q
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_browser_use_connector.py:16: in <module>
+    import acps_connector_browser_use as connector_module
+E   ModuleNotFoundError: No module named 'acps_connector_browser_use'
+=========================== short test summary info ============================
+ERROR tests/test_browser_use_connector.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.05s
